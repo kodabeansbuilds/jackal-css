@@ -1,7 +1,5 @@
 <div align="center">
-  <a href="https://styled-components.com">
-    <img alt="styled-components" src="https://raw.githubusercontent.com/styled-components/brand/master/styled-components.png" height="150px" />
-  </a>
+  <img alt="jackal" src="./docs/assets/jackal-cover.png" />
 </div>
 
 <br />
@@ -12,38 +10,34 @@
   Server components, client components, streaming SSR, React Native: one API.
   <br />
   <br />
-  <a href="https://www.npmjs.com/package/styled-components"><img src="https://img.shields.io/npm/dm/styled-components.svg" alt="npm downloads"></a>
-  <a href="https://bundlephobia.com/result?p=styled-components" title="styled-components latest minified+gzip size"><img src="https://badgen.net/bundlephobia/minzip/styled-components" alt="gzip size"></a>
+  <a href="https://www.npmjs.com/package/jackal"><img src="https://img.shields.io/npm/dm/jackal.svg" alt="npm downloads"></a>
+  <a href="https://bundlephobia.com/result?p=jackal" title="jackal latest minified+gzip size"><img src="https://badgen.net/bundlephobia/minzip/jackal" alt="gzip size"></a>
 </div>
-
----
-
-styled-components is largely maintained by one person. Please help fund the project for consistent long-term support and updates: [Open Collective](https://opencollective.com/styled-components)
 
 ---
 
 Style React components with real CSS, scoped automatically and delivered only when needed. No class name juggling, no separate files, no build step required.
 
 - **Works everywhere React runs.** Server components, client components, streaming SSR, and React Native: same API, automatic runtime detection.
-- **Full CSS, no compromises.** Media queries, pseudo-selectors, nesting, keyframes, global styles. If CSS supports it, so does styled-components.
+- **Full CSS, no compromises.** Media queries, pseudo-selectors, nesting, keyframes, global styles. If CSS supports it, so does jackal.
 - **TypeScript-first.** Built-in types ship with the package. Props flow through to your styles with full inference: no `@types` install, no manual generics.
 - **<13kB gzipped.** Small enough to disappear in your bundle. No build plugin required.
 
 ## Install
 
 ```sh
-npm install styled-components
+npm install jackal
 ```
 
 <details>
 <summary>pnpm / yarn</summary>
 
 ```sh
-pnpm add styled-components
+pnpm add jackal
 ```
 
 ```sh
-yarn add styled-components
+yarn add jackal
 ```
 
 </details>
@@ -55,14 +49,14 @@ yarn add styled-components
 Vary styles based on component props. Prefix transient props with `$` to keep them off the DOM.
 
 ```tsx
-import styled from 'styled-components';
+import jackal from 'jackal';
 
-const Button = styled.button<{ $primary?: boolean }>`
-  background: ${props => (props.$primary ? 'palevioletred' : 'white')};
-  color: ${props => (props.$primary ? 'white' : 'palevioletred')};
+const Button = jackal.button<{ $primary?: boolean }>`
+  background: ${props => (props.$primary ? 'rebeccapurple' : 'white')};
+  color: ${props => (props.$primary ? 'white' : 'rebeccapurple')};
   font-size: 1em;
   padding: 0.25em 1em;
-  border: 2px solid palevioletred;
+  border: 2px solid rebeccapurple;
   border-radius: 3px;
 `;
 
@@ -72,10 +66,10 @@ const Button = styled.button<{ $primary?: boolean }>`
 
 ### Extending styles
 
-Build variants on top of existing styled components.
+Build variants on top of existing jackal components.
 
 ```tsx
-const TomatoButton = styled(Button)`
+const TomatoButton = jackal(Button)`
   background: tomato;
   color: white;
   border-color: tomato;
@@ -87,7 +81,7 @@ const TomatoButton = styled(Button)`
 Swap the rendered element without changing styles.
 
 ```tsx
-// Renders a <a> tag with Button styles
+// Renders an <a> tag with Button styles
 <Button as="a" href="/home">
   Link Button
 </Button>
@@ -98,13 +92,13 @@ Swap the rendered element without changing styles.
 Use `&` to reference the component's generated class name; works with pseudo-classes, pseudo-elements, and nested selectors.
 
 ```tsx
-const Input = styled.input`
+const Input = jackal.input`
   border: 1px solid #ccc;
   border-radius: 4px;
   padding: 0.5em;
 
   &:focus {
-    border-color: palevioletred;
+    border-color: rebeccapurple;
     outline: none;
   }
 
@@ -119,18 +113,18 @@ const Input = styled.input`
 Define `@keyframes` once, reference them across components. Names are scoped automatically.
 
 ```tsx
-import styled, { keyframes } from 'styled-components';
+import jackal, { keyframes } from 'jackal';
 
 const rotate = keyframes`
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 `;
 
-const Spinner = styled.div`
+const Spinner = jackal.div`
   animation: ${rotate} 1s linear infinite;
   width: 40px;
   height: 40px;
-  border: 3px solid palevioletred;
+  border: 3px solid rebeccapurple;
   border-top-color: transparent;
   border-radius: 50%;
 `;
@@ -138,17 +132,17 @@ const Spinner = styled.div`
 
 ### Theming
 
-Share design tokens across your app via React context. Every styled component receives `props.theme`.
+Share design tokens across your app via React context. Every jackal component receives `props.theme`.
 
 ```tsx
-import styled, { ThemeProvider } from 'styled-components';
+import jackal, { ThemeProvider } from 'jackal';
 
 const theme = {
-  fg: 'palevioletred',
+  fg: 'rebeccapurple',
   bg: 'white',
 };
 
-const Card = styled.div`
+const Card = jackal.div`
   background: ${props => props.theme.bg};
   color: ${props => props.theme.fg};
   padding: 2em;
@@ -164,11 +158,11 @@ const Card = styled.div`
 `createTheme` turns your tokens into CSS custom properties. Class name hashes stay stable across theme variants, so there's no hydration mismatch when switching light/dark.
 
 ```tsx
-import styled, { createTheme, ThemeProvider } from 'styled-components';
+import jackal, { createTheme, ThemeProvider } from 'jackal';
 
 const { theme, GlobalStyle: ThemeVars } = createTheme({
   colors: {
-    fg: 'palevioletred',
+    fg: 'rebeccapurple',
     bg: 'white',
   },
   space: {
@@ -176,8 +170,8 @@ const { theme, GlobalStyle: ThemeVars } = createTheme({
   },
 });
 
-const Card = styled.div`
-  color: ${theme.colors.fg}; /* var(--sc-colors-fg, palevioletred) */
+const Card = jackal.div`
+  color: ${theme.colors.fg}; /* var(--jk-colors-fg, rebeccapurple) */
   background: ${theme.colors.bg};
   padding: ${theme.space.md};
 `;
@@ -202,14 +196,12 @@ top: calc(${insets.top}px + ${theme.space.md});
 top: ${insets.top + theme.space.md};
 ```
 
-See the [createTheme API docs](https://styled-components.com/docs/api#createtheme) for the full composition rules.
-
 ### Shared styles with `css`
 
 Extract reusable style blocks to share across components or apply conditionally.
 
 ```tsx
-import styled, { css } from 'styled-components';
+import jackal, { css } from 'jackal';
 
 const truncate = css`
   white-space: nowrap;
@@ -217,7 +209,7 @@ const truncate = css`
   text-overflow: ellipsis;
 `;
 
-const Label = styled.span`
+const Label = jackal.span`
   ${truncate}
   max-width: 200px;
 `;
@@ -228,11 +220,11 @@ const Label = styled.span`
 Wrap any component that accepts a `className` prop.
 
 ```tsx
-import styled from 'styled-components';
+import jackal from 'jackal';
 import { Link } from 'react-router-dom';
 
-const StyledLink = styled(Link)`
-  color: palevioletred;
+const StyledLink = jackal(Link)`
+  color: rebeccapurple;
   text-decoration: none;
 
   &:hover {
@@ -246,7 +238,7 @@ const StyledLink = styled(Link)`
 Inject app-wide CSS like resets and font faces. Supports theming and dynamic updates.
 
 ```tsx
-import { createGlobalStyle } from 'styled-components';
+import { createGlobalStyle } from 'jackal';
 
 const GlobalStyle = createGlobalStyle`
   body {
@@ -263,7 +255,7 @@ const GlobalStyle = createGlobalStyle`
 Set default or static HTML attributes so consumers don't have to.
 
 ```tsx
-const PasswordInput = styled.input.attrs({
+const PasswordInput = jackal.input.attrs({
   type: 'password',
   placeholder: 'Enter password',
 })`
@@ -277,7 +269,7 @@ The function form receives a second `ast` argument for bridging declarations or 
 ```tsx
 import { Path } from 'react-native-svg';
 
-const Icon = styled(Path).attrs((_props, ast) => ({
+const Icon = jackal(Path).attrs((_props, ast) => ({
   fill: ast.pop('color'), // lift the CSS color decl
   stroke: ast.peek('palette.brand'), // read from theme via typed path
 }))`
@@ -287,41 +279,10 @@ const Icon = styled(Path).attrs((_props, ast) => ({
 
 Both methods take an optional fallback as the second argument, returned when the value is missing. The lift happens at construction time when the callback's behavior is fully determined by static declarations, so renders pay nothing extra.
 
-## Documentation
-
-- [Getting started](https://styled-components.com/docs/basics)
-- [API reference](https://styled-components.com/docs/api)
-- [Server-side rendering](https://styled-components.com/docs/advanced#server-side-rendering)
-- [React Server Components](https://styled-components.com/docs/advanced#react-server-components)
-- [Theming](https://styled-components.com/docs/advanced#theming)
-- [React Native](https://styled-components.com/docs/basics#react-native)
-
 ## Community
 
-[Contributing guidelines](./CONTRIBUTING.md) | [Code of Conduct](./CODE_OF_CONDUCT.md) | [awesome-styled-components](https://github.com/styled-components/awesome-styled-components)
-
-## Contributors
-
-This project exists thanks to all the people who contribute.
-
-<a href="https://github.com/styled-components/styled-components/graphs/contributors"><img src="https://opencollective.com/styled-components/contributors.svg?width=890" /></a>
-
-## Backers
-
-Thank you to all our backers! [[Become a backer](https://opencollective.com/styled-components#backer)]
-
-<a href="https://opencollective.com/styled-components#backers" target="_blank"><img src="https://opencollective.com/styled-components/backers.svg?width=890"></a>
-
-## Sponsors
-
-Support this project by becoming a sponsor. [[Become a sponsor](https://opencollective.com/styled-components#sponsor)]
-
-<a href="https://opencollective.com/styled-components#sponsors" target="_blank"><img src="https://opencollective.com/styled-components/sponsors.svg?width=890"></a>
-
-## Acknowledgements
-
-This project builds on earlier work by Charlie Somerville, Nik Graf, Sunil Pai, Michael Chan, Andrey Popp, Jed Watson, and Andrey Sitnik. Special thanks to [@okonet](https://github.com/okonet) for the logo.
+[Contributing guidelines](./CONTRIBUTING.md) | [Code of Conduct](./CODE_OF_CONDUCT.md)
 
 ## License
 
-Licensed under the MIT License, Copyright © 2016-present styled-components contributors. See [LICENSE](./LICENSE) for details.
+Licensed under the MIT License. See [LICENSE](./LICENSE) for details.
